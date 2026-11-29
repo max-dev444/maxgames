@@ -40,6 +40,144 @@ footer{background:var(--ink);color:#fff;padding:24px 5%;font-size:12px;display:f
 .no-results{grid-column:1/-1;padding:35px;text-align:center;border:3px dashed var(--ink);font-weight:700}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.burst{min-height:190px}.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:45px}.grid{grid-template-columns:repeat(2,1fr);gap:15px}.search{flex-direction:column}.search button{align-self:flex-start}.section-title h2{font-size:32px}}
+/* ===== COMIC ISSUE ARCHIVE ===== */
+
+#issues {
+    padding: 50px 6%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #222;
+    padding-bottom: 12px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+#count {
+    font-size: 12px;
+    font-weight: 800;
+    background: #222;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* GRID */
+
+#comicGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+}
+
+/* COMIC CARDS */
+
+#comicGrid .card {
+    display: block;
+    text-decoration: none;
+    color: #222;
+    background: white;
+    border: 2px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 #222;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#comicGrid .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 7px 9px 0 #222;
+}
+
+/* COVER DESIGN */
+
+#comicGrid .cover {
+    min-height: 250px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    background: #f4d35e;
+    color: #171717;
+    border-bottom: 2px solid #222;
+}
+
+#comicGrid .cover-title {
+    font-size: 23px;
+    font-weight: 1000;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+#comicGrid .cover small {
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* CARD INFORMATION */
+
+#comicGrid .card-info {
+    padding: 15px;
+}
+
+#comicGrid .card-info small {
+    color: #d62828;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#comicGrid .card-info h3 {
+    font-size: 19px;
+    margin: 7px 0;
+    font-weight: 900;
+}
+
+#comicGrid .card-info p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    #issues {
+        padding: 30px 15px;
+    }
+
+    #comicGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #comicGrid .cover {
+        min-height: 190px;
+        padding: 12px;
+    }
+
+    #comicGrid .cover-title {
+        font-size: 17px;
+    }
+
+    #comicGrid .card-info h3 {
+        font-size: 16px;
+    }
+}
 </style>
 </head>
 <body>
@@ -59,7 +197,7 @@ footer{background:var(--ink);color:#fff;padding:24px 5%;font-size:12px;display:f
   </section>
 
   <section id="issues">
-    <div class="section-title"><h2>THE ISSUE ARCHIVE</h2><span id="count">8 SAMPLE ISSUES</span></div>
+    <div class="section-title"><h2>THE ISSUE ARCHIVE</h2><span id="count">ALL BOOKS - INFO AND BUY</span></div>
     <div class="grid" id="comicGrid">
       <a class="card" href="issue/1.html" data-search="maxman comicstrips 1"><div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>FIRST BATCH</span><small>ISSUE #1</small></div><div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #1</h3><p>Made In 2026</p></div></a>
      <a class="card" href="issue/2.html" data-search="maxman comicstrips 2"><div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>SECOND BATCH</span><small>ISSUE #2</small></div><div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #2</h3><p>Made In 2026</p></div></a>   
@@ -70,7 +208,56 @@ footer{background:var(--ink);color:#fff;padding:24px 5%;font-size:12px;display:f
    <a class="card" href="issue/7.html" data-search="super secret stories 1"><div class="cover c1"><span class="cover-title">SUPER SECRET STORIES<br>ISSUE #1</span><small>ISSUE #1</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Super Secret Stories #1</h3><p>Made In 2026</p></div></a>
    <a class="card" href="issue/8.html" data-search="maxman comics 1"><div class="cover c1"><span class="cover-title">MAXMAN<br>ISSUE #1</span><small>ISSUE #1</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Maxman Issue #1</h3><p>Made In 2026</p></div></a>
 
+<section id="issues">
+  <div class="section-title">
+    <h2>THE ISSUE ARCHIVE</h2>
+    <span id="count">ALL BOOKS - PDF</span>
+  </div>
 
+  <div class="grid" id="comicGrid">
+
+    <a class="card" href="MCS1.pdf" target="_blank" data-search="maxman comicstrips 1">
+      <div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>FIRST BATCH</span><small>ISSUE #1</small></div>
+      <div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #1</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="MCS2.pdf" target="_blank" data-search="maxman comicstrips 2">
+      <div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>SECOND BATCH</span><small>ISSUE #2</small></div>
+      <div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #2</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="MCS3.pdf" target="_blank" data-search="maxman comicstrips 3">
+      <div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>"Secret Agent Max" - THIRD BATCH</span><small>ISSUE #3</small></div>
+      <div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #3</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="SS1.pdf" target="_blank" data-search="secret stories 1">
+      <div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #1</span><small>ISSUE #1</small></div>
+      <div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #1</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="SS2.pdf" target="_blank" data-search="secret stories 2">
+      <div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #2</span><small>ISSUE #2</small></div>
+      <div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #2</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="SS3.pdf" target="_blank" data-search="secret stories 3">
+      <div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #3</span><small>ISSUE #3</small></div>
+      <div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #3</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="SSS1.pdf" target="_blank" data-search="super secret stories 1">
+      <div class="cover c1"><span class="cover-title">SUPER SECRET STORIES<br>ISSUE #1</span><small>ISSUE #1</small></div>
+      <div class="card-info"><small>S.S. COMICS</small><h3>Super Secret Stories #1</h3><p>Made In 2026</p></div>
+    </a>
+
+    <a class="card" href="M1.pdf" target="_blank" data-search="maxman comics 1">
+      <div class="cover c1"><span class="cover-title">MAXMAN<br>ISSUE #1</span><small>ISSUE #1</small></div>
+      <div class="card-info"><small>S.S. COMICS</small><h3>Maxman Issue #1</h3><p>Made In 2026</p></div>
+    </a>
+
+  </div>
+</section>
       
     </div>
   </section>
