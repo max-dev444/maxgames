@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXMAN ISSUE #1 — S.S. Studios Comic Database</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#171923;--paper:#fffaf0;--red:#ed4438;--yellow:#ffd447;--blue:#2878c8;--muted:#777681}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:var(--yellow);border-bottom:4px solid var(--ink);padding:17px max(5vw,22px);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font:30px 'Bangers',cursive;text-decoration:none;color:var(--ink)}.logo span{color:var(--red)}header a.back{font-size:13px;font-weight:800;color:var(--ink);text-decoration:none}
+.wrap{width:min(1050px,90%);margin:auto}.crumb{font:12px 'Space Grotesk';font-weight:700;color:var(--muted);padding:25px 0}.crumb a{color:var(--red);text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(250px,370px) 1fr;gap:48px;align-items:start;padding-bottom:60px}
+.cover{aspect-ratio:3/4;position:relative;overflow:hidden;border:5px solid var(--ink);box-shadow:9px 9px 0 var(--ink);background:radial-gradient(circle at 50% 55%,#ffdf55 0 16%,#ed4438 16.5% 35%,#1d5e9f 35.5% 100%);display:flex;align-items:center;justify-content:center;text-align:center}
+.cover:before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,transparent 0deg 7deg,#ffffff29 7deg 9deg)}
+.cover:after{content:"";position:absolute;width:52%;aspect-ratio:1;border-radius:50%;background:#ffd447;border:5px solid var(--ink);box-shadow:0 0 0 9px var(--red),0 0 0 14px var(--ink)}
+.cover-copy{z-index:2;position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;transform:rotate(-7deg)}
+.cover-copy .top{font:20px 'Bangers',cursive;color:white;text-shadow:2px 2px 0 var(--ink);letter-spacing:2px}
+.cover-copy strong{font:clamp(58px,8vw,90px)/.8 'Bangers',cursive;color:var(--yellow);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink)}
+.cover-copy em{font:25px 'Bangers',cursive;color:white;text-shadow:3px 3px 0 var(--ink)}
+.cover .issue-badge{position:absolute;z-index:3;top:12px;left:12px;background:white;border:3px solid var(--ink);padding:6px 9px;font:12px 'Space Grotesk';font-weight:800;transform:rotate(-5deg)}
+.cover .price{position:absolute;z-index:3;bottom:12px;right:12px;background:var(--yellow);border:3px solid var(--ink);padding:5px 8px;font:13px 'Bangers'}
+.details{padding:8px 0}.eyebrow{font:12px 'Space Grotesk';font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+h1{font:clamp(48px,7vw,76px)/.9 'Bangers',cursive;margin:10px 0 16px;letter-spacing:1px;text-shadow:2px 2px 0 var(--yellow)}
+.subtitle{font-size:15px;line-height:1.7;color:#666671;max-width:590px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:28px 0;padding:20px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.meta div{display:flex;flex-direction:column;gap:5px}.meta small{font:10px 'Space Grotesk';font-weight:800;letter-spacing:1px;color:var(--muted)}.meta b{font-size:14px}
+.block{margin-top:30px}.block h2{font:30px 'Bangers',cursive;letter-spacing:1px;margin:0 0 12px;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.story-list{list-style:none;padding:0;margin:0;counter-reset:stories}.story-list li{counter-increment:stories;padding:12px 10px;border-bottom:1px solid #d9d4ca;display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px}.story-list li:before{content:counter(stories);background:var(--yellow);border:2px solid var(--ink);width:25px;height:25px;display:grid;place-items:center;font:15px 'Bangers';flex:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:8px 12px;background:white;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--yellow);font-size:12px;font-weight:700}
+.note{margin-top:30px;background:#fff1c4;border:3px solid var(--ink);padding:15px 17px;font-size:12px;line-height:1.6}
+footer{background:var(--ink);color:white;padding:22px 5%;font:11px 'Space Grotesk';display:flex;justify-content:space-between;gap:10px}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:32px}.cover{max-width:360px;margin:auto;width:100%}.details{padding:0}.meta{gap:14px}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="../index.html">S.S. Studios <span>COMIC</span> DATABASE</a><a class="back" href="../index.html">← BACK TO ALL ISSUES</a></header>
+<main class="wrap">
+  <div class="crumb"><a href="../index.html">DATABASE</a> / MAXMAN / ISSUE #1</div>
+  <div class="layout">
+    <div class="cover" role="img" aria-label="Illustrative sample comic cover for MAXMAN ISSUE #1">
+      <span class="issue-badge">NO. 3</span>
+      <div class="cover-copy"><span class="top">BY S.S. STUDIOS</span><strong>MAXMAN<br>ISSUE</strong><em>ISSUE #1!!!</em></div>
+      <span class="price">BOOK</span>
+    </div>
+    <article class="details">
+      <div class="eyebrow">MAXMAN · ISSUE #1</div>
+      <h1>MAXMAN #1<br>THE FIRST ISSUE OF MAXMAN</h1>
+      <p class="subtitle">A graphic novel containing all stories starring Maxman from Secret Stories #1, #2, and #3. Not to be confused with the Maxman Comic Strips.</p>
+      <div class="meta">
+        <div><small>FULL TITLE</small><b>Maxman Issue #1</b></div>
+        <div><small>SERIES</small><b>Secret Stories</b></div>
+        <div><small>PUBLICATION DATE</small><b>November 29, 2026</b></div>
+        <div><small>PUBLISHER</small><b>S.S. Studios</b></div>
+        <div><small>WRITER</small><b>Max Waylon Longo</b></div>
+        <div><small>ARTIST</small><b>Max Waylon Longo</b></div>
+        <div><small>FORMAT</small><b>Paperback</b></div>
+        <div><small>PAGE COUNT</small><b>48 Pages</b></div>
+        <div><small>ISBN</small><b>9798147008676</b></div>
+        <div><small>LANGUAGE</small><b>English</b></div>
+            <div><small>BUY IT NOW</small><b>https://www.amazon.com/dp/B0HT8NYJ7F</b></div>
+      </div>
+      <section class="block"><h2>CREATORS</h2><div class="pills"><span class="pill">Max Waylon Longo — Writer</span><span class="pill">Max Waylon Longo — Artist</span></div></section>
+    </article>
+  </div>
+</main>
+<footer><b>S.S. STUDIOS COMIC DATABASE</b><span>Issue #1</span></footer>
+</body>
+</html>
