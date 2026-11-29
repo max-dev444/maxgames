@@ -1,113 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maxman Comics</title>
-  <style>
-    :root{--ink:#17152b;--paper:#fff8e9;--yellow:#ffd43b;--red:#ed3d35;--blue:#2364dc}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif}
-    .top-strip{padding:8px 16px;text-align:center;background:var(--yellow);border-bottom:3px solid var(--ink);font-size:.78rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-    header{background:var(--red);color:white;border-bottom:5px solid var(--ink);padding:20px clamp(18px,5vw,70px)}
-    .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .logo{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:1000;letter-spacing:-2px;line-height:.9;text-transform:uppercase;text-shadow:3px 3px 0 var(--ink)}.logo span{color:var(--yellow)}
-    .nav-links{display:flex;gap:10px;flex-wrap:wrap}button,.comic-link{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:11px 17px;font:inherit;font-weight:900;text-transform:uppercase;text-decoration:none;display:inline-block;transition:transform .12s,box-shadow .12s}
-    button{cursor:pointer;background:white;color:var(--ink)}button:hover,.comic-link:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.nav-links button.active{background:var(--yellow)}
-    main{max-width:1100px;margin:auto;padding:34px 20px 60px}.page{display:none}.page.active{display:block;animation:pop .2s ease-out}@keyframes pop{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-    .hero{padding:clamp(28px,6vw,64px);background:var(--blue);color:white;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:radial-gradient(var(--yellow) 2px,transparent 3px);background-size:18px 18px;transform:rotate(10deg)}
-    h1{position:relative;z-index:1;font-size:clamp(2.8rem,8vw,6rem);line-height:.92;letter-spacing:-3px;text-transform:uppercase;margin:0;text-shadow:5px 5px 0 var(--ink)}h1 span{color:var(--yellow)}.hero p{position:relative;z-index:1;font-size:1.1rem;line-height:1.6;max-width:550px}
-    .section-head{margin:0 0 22px}.tag{color:var(--red);font-size:.8rem;font-weight:1000;letter-spacing:1px;text-transform:uppercase}h2{font-size:clamp(2rem,5vw,3rem);text-transform:uppercase;letter-spacing:-1px;margin:8px 0 0}
-    .news-item,.comic-card{background:white;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px}.date{color:var(--red);font-size:.8rem;font-weight:1000;letter-spacing:1px}.news-item h3,.comic-card h3{font-size:1.5rem;text-transform:uppercase;margin:10px 0}.news-item p,.comic-card p{line-height:1.5;margin-bottom:0}
-    .comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-    .characters-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
-    .character-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .character-card{background:white;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}
-    .character-card label{font-size:.8rem;font-weight:1000;text-transform:uppercase;letter-spacing:.6px}
-    .character-card input,.character-card textarea{width:100%;border:2px solid var(--ink);padding:10px;font:inherit;color:var(--ink);background:#fffdf7}
-    .character-card textarea{min-height:100px;resize:vertical}
-    .character-card input:focus,.character-card textarea:focus{outline:3px solid var(--yellow);outline-offset:1px}
-    .character-card .character-title{margin:0;text-transform:uppercase;font-size:1.2rem}
-    .secondary-button{background:#a7e8d3}
-    .save-note{font-size:.9rem;font-weight:bold;align-self:center}
-    @media(max-width:650px){.character-list{grid-template-columns:1fr}}.comic-card{min-height:240px;display:flex;flex-direction:column;justify-content:space-between}.comic-art{display:grid;place-items:center;min-height:105px;margin:-24px -24px 20px;border-bottom:3px solid var(--ink);background:var(--yellow);font-size:clamp(1.8rem,4vw,3rem);font-weight:1000;text-align:center;text-shadow:2px 2px 0 white}.comic-card:nth-child(2) .comic-art{background:#a7e8d3}.comic-card h3{margin-top:0}.comic-link{align-self:flex-start;margin-top:20px;background:var(--yellow);color:var(--ink)}.wip{cursor:default}.wip:hover{transform:none;box-shadow:5px 5px 0 var(--ink)}
-    footer{background:var(--ink);color:white;text-align:center;padding:26px 18px;font-weight:bold}footer span{color:var(--yellow)}
-    @media(max-width:650px){.comic-grid{grid-template-columns:1fr}.nav{align-items:flex-start}.nav-links{width:100%}.nav-links button{flex:1}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Stories Comic Database</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#171923;--paper:#fffaf0;--red:#ed4438;--yellow:#ffd447;--blue:#2878c8;--muted:#72717a;--line:#24232a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{background:var(--yellow);border-bottom:4px solid var(--ink);padding:17px max(5vw,22px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:clamp(27px,4vw,40px) 'Bangers',cursive;letter-spacing:1px;text-decoration:none;color:var(--ink);text-shadow:2px 2px 0 white}
+.logo span{color:var(--red)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-weight:800;font-size:13px;text-decoration:none;color:var(--ink)}nav a:hover{color:var(--red)}
+.wrap{width:min(1120px,90%);margin:auto}
+.hero{padding:68px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}
+.kicker{font:16px 'Bangers',cursive;letter-spacing:2px;color:var(--red);margin:0 0 10px}
+h1{font:clamp(58px,9vw,105px)/.86 'Bangers',cursive;letter-spacing:1px;margin:0;text-shadow:3px 3px 0 var(--yellow),6px 6px 0 var(--ink)}
+h1 span{color:var(--red)}
+.hero p.desc{font-size:16px;line-height:1.7;max-width:520px;margin:25px 0}
+.burst{min-height:270px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--red);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);clip-path:polygon(50% 0%,59% 13%,74% 3%,77% 20%,96% 18%,88% 37%,100% 50%,87% 62%,96% 82%,76% 80%,72% 98%,57% 87%,46% 100%,37% 85%,19% 96%,20% 77%,1% 72%,13% 55%,0 40%,17% 31%,9% 12%,31% 17%,38% 1%)}
+.burst strong{font:clamp(43px,7vw,75px)/.9 'Bangers',cursive;text-align:center;color:var(--yellow);text-shadow:4px 4px 0 var(--ink);transform:rotate(-8deg);padding:30px}
+.search{display:flex;gap:10px;max-width:560px;margin-top:25px}
+.search input{flex:1;min-width:0;border:3px solid var(--ink);background:white;padding:14px 15px;font:600 14px 'DM Sans';box-shadow:4px 4px 0 var(--yellow)}
+.search button,.button{border:3px solid var(--ink);background:var(--blue);color:white;padding:12px 18px;font:16px 'Bangers',cursive;letter-spacing:1px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.search button:hover,.button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.section-title{display:flex;align-items:end;justify-content:space-between;border-bottom:4px solid var(--ink);padding-bottom:10px;margin:24px 0}
+.section-title h2{font:38px 'Bangers',cursive;margin:0;letter-spacing:1px}.section-title span{font:12px 'Space Grotesk';font-weight:700;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:65px}
+.card{background:white;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:.15s;overflow:hidden}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--red)}
+.cover{aspect-ratio:3/4;position:relative;overflow:hidden;border-bottom:3px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}
+.cover:before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,#ffffff26 8deg 10deg)}
+.cover:after{content:"";position:absolute;width:135px;height:135px;border:5px solid var(--ink);border-radius:50%;background:#ffd447;box-shadow:0 0 0 9px #ed4438,0 0 0 14px var(--ink)}
+.cover .cover-title{z-index:1;position:relative;font:36px/.88 'Bangers',cursive;color:white;text-shadow:3px 3px 0 var(--ink);transform:rotate(-7deg)}
+.cover small{position:absolute;z-index:2;bottom:12px;left:12px;background:var(--yellow);border:2px solid var(--ink);padding:4px 7px;font:11px 'Space Grotesk';font-weight:800}
+.c1{background:#2678c8}.c2{background:#ed4438}.c3{background:#7348a5}.c4{background:#26956f}.c5{background:#e28b26}.c6{background:#26334d}.c7{background:#d24e79}.c8{background:#438fbd}
+.card-info{padding:12px}.card-info small{font:10px 'Space Grotesk';font-weight:800;text-transform:uppercase;color:var(--red);letter-spacing:1px}.card-info h3{font:20px 'Bangers',cursive;letter-spacing:.5px;margin:5px 0}.card-info p{font-size:11px;color:var(--muted);margin:0}
+footer{background:var(--ink);color:#fff;padding:24px 5%;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.no-results{grid-column:1/-1;padding:35px;text-align:center;border:3px dashed var(--ink);font-weight:700}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.burst{min-height:190px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:45px}.grid{grid-template-columns:repeat(2,1fr);gap:15px}.search{flex-direction:column}.search button{align-self:flex-start}.section-title h2{font-size:32px}}
+</style>
 </head>
 <body>
-  <div class="top-strip">Pow! Bam! Welcome to the Maxman universe!</div>
-  <header><nav class="nav" aria-label="Main navigation">
-    <div class="logo">MAXMAN <span>COMICS</span></div>
-    <div class="nav-links">
-      <button class="active" data-page="home">Home</button>
-      <button data-page="news">News</button>
-      <button data-page="comics">Comics</button>
-      <button data-page="characters">Characters</button>
+<header>
+  <a class="logo" href="index.html">SECRET STORIES <span>COMIC</span> DATABASE</a>
+  <nav><a href="#issues">ISSUES</a><a href="#about">ABOUT</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">★ THE HOME OF THE COMICS ★</p>
+      <h1>SECRET STORIES COMIC<br><span>DATABASE!</span></h1>
+      <p class="desc">A place to explore comic books, discover stories, and look up the creators and characters behind every issue. POW! BAM! BOOM!</p>
+      <div class="search"><input id="search" type="search" placeholder="Search comics or issue numbers…"><button id="searchBtn">SEARCH!</button></div>
     </div>
-  </nav></header>
-  <main>
-    <section id="home" class="page active">
-      <div class="hero"><h1>MAXMAN<br><span>COMICS!</span></h1><p>Welcome to Maxman Comics. Choose News for the latest update or Comics to explore the collection.</p></div>
-    </section>
-    <section id="news" class="page">
-      <div class="section-head"><span class="tag">Maxman Comics HQ</span><h2>News</h2></div>
-      <article class="news-item"><div class="date">OCTOBER 28, 2026</div><h3>Work in Progress</h3><p>The Maxman Comics website is a work in progress.</p></article>
-    </section>
-    <section id="comics" class="page">
-      <div class="section-head"><span class="tag">The collection</span><h2>Comics</h2></div>
-      <div class="comic-grid">
-        <article class="comic-card" aria-label="Secret Stories number 1, work in progress">
-          <div><div class="comic-art">SECRET<br>STORIES #1</div><h3>Secret Stories #1 - W.I.P.</h3></div>
-          <span class="comic-link wip" aria-disabled="true">Work in Progress</span>
-        </article>
-        <article class="comic-card">
-          <div><div class="comic-art">OLD<br>MAXMAN!</div><h3>Old Maxman Comic Run</h3></div>
-          <a class="comic-link" href="oc.html">Open Old Maxman Comic Run →</a>
-        </article>
-      </div>
-    </section>
-    <section id="characters" class="page">
-      <div class="section-head"><span class="tag">Meet the cast</span><h2>Characters</h2></div>
-      <p>CHARECTERS FROM THE MAXMAN STRIPS, ANTHOLOGIES, AND MORE!</p>
-      <div class="character-list">
+    <div class="burst"><strong>POW!<br>COMICS<br>INSIDE!</strong></div>
+  </section>
+
+  <section id="issues">
+    <div class="section-title"><h2>THE ISSUE ARCHIVE</h2><span id="count">8 SAMPLE ISSUES</span></div>
+    <div class="grid" id="comicGrid">
+      <a class="card" href="issue/1.html" data-search="maxman comicstrips 1"><div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>FIRST BATCH</span><small>ISSUE #1</small></div><div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #1</h3><p>Made In 2026</p></div></a>
+     <a class="card" href="issue/2.html" data-search="maxman comicstrips 2"><div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>SECOND BATCH</span><small>ISSUE #2</small></div><div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #2</h3><p>Made In 2026</p></div></a>   
+      <a class="card" href="issue/3.html" data-search="maxman comicstrips 3"><div class="cover c1"><span class="cover-title">MAXMAN STRIPS<br>"Secret Agent Max" - THIRD BATCH</span><small>ISSUE #3</small></div><div class="card-info"><small>MAXMAN COMICS</small><h3>Maxman #3</h3><p>Made In 2026</p></div></a>
+      <a class="card" href="issue/4.html" data-search="secret stories 1"><div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #1</span><small>ISSUE #1</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #1</h3><p>Made In 2026</p></div></a>
+      <a class="card" href="issue/5.html" data-search="secret stories 2"><div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #2</span><small>ISSUE #2</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #2</h3><p>Made In 2026</p></div></a>
+   <a class="card" href="issue/6.html" data-search="secret stories 3"><div class="cover c1"><span class="cover-title">SECRET STORIES<br>ISSUE #3</span><small>ISSUE #3</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Secret Stories #3</h3><p>Made In 2026</p></div></a>
+   <a class="card" href="issue/7.html" data-search="super secret stories 1"><div class="cover c1"><span class="cover-title">SUPER SECRET STORIES<br>ISSUE #1</span><small>ISSUE #1</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Super Secret Stories #1</h3><p>Made In 2026</p></div></a>
+   <a class="card" href="issue/8.html" data-search="maxman comics 1"><div class="cover c1"><span class="cover-title">MAXMAN<br>ISSUE #1</span><small>ISSUE #1</small></div><div class="card-info"><small>S.S. COMICS</small><h3>Maxman Issue #1</h3><p>Made In 2026</p></div></a>
+
+
       
-        <article class="character-card">
-          <h3 class="character-title">Maxman</h3>
-          <p><strong>Name:</strong><  maxman!!!</p>
-          <p><strong>Description:</strong> A superhero who might not be the most intimidating but has the best powers!</p>
-        </article>
-
-        <article class="character-card">
-          <h3 class="character-title">Cosmotron!</h3>
-          <p><strong>Name:</strong> Cosmotron!</p>
-          <p><strong>Description:</strong> He's a evil, malicious giant from the planet X-98!!!</p>
-        </article>
-        
-        <article class="character-card">
-          <h3 class="character-title">Mr. Morgan</h3>
-          <p><strong>Name:</strong> Mr. Morgan</p>
-          <p><strong>Description:</strong> A secret agent and detective who always wears full black!</p>
-        </article>
-
-               <article class="character-card">
-          <h3 class="character-title">Puberman</h3>
-          <p><strong>Name:</strong> PUBERMAN!</p>
-          <p><strong>Description:</strong> A pink-skinned creature who can use his stretchy arms to sqeeze through doors! He can also form acid portals with his mind!</p>
-        </article>
-      </div>
-    </section>
-  </main>
-  <footer>Made for comic fans · <span>MAXMAN COMICS</span></footer>
-  <script>
-    const pages = document.querySelectorAll('.page');
-    function showPage(id){
-      pages.forEach(page=>page.classList.toggle('active',page.id===id));
-      document.querySelectorAll('.nav-links button').forEach(button=>button.classList.toggle('active',button.dataset.page===id));
-      window.scrollTo({top:0,behavior:'smooth'});
-    }
-    document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
-
-
-  </script>
+    </div>
+  </section>
+  <section id="about" style="padding:0 0 65px"><div class="section-title"><h2>ABOUT THE DATABASE</h2></div><p style="line-height:1.8;max-width:700px">Welcome to the Secret Stories Comic Database!  This is an archive of all books created by S.S. Studios.</p></section>
+</main>
+<footer><b>MAX COMIC DATABASE</b><span>Every comic has a story.</span></footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], count=document.getElementById('count');
+function filter(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++;});count.textContent=shown+' '+(shown===1?'ISSUE':'ISSUES')+(q?' FOUND':' IN THE ARCHIVE');}
+search.addEventListener('input',filter);document.getElementById('searchBtn').addEventListener('click',filter);
+</script>
 </body>
 </html>
