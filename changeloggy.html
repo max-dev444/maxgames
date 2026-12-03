@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog | Maxgames.org</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #f4f4f6;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+.changelog {
+    max-width: 750px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #777;
+    font-size: 15px;
+}
+
+.entry {
+    position: relative;
+    padding: 0 0 32px 28px;
+    margin-left: 8px;
+    border-left: 2px solid #ddd;
+}
+
+.entry::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #222;
+}
+
+.date {
+    color: #888;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.entry h2 {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.entry p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.tag {
+    display: inline-block;
+    background: #e8e8ed;
+    color: #444;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+footer {
+    color: #999;
+    font-size: 12px;
+    margin-top: 15px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #171717;
+        color: #f4f4f4;
+    }
+
+    .entry {
+        border-color: #444;
+    }
+
+    .entry::before {
+        background: #fff;
+    }
+
+    .entry p {
+        color: #bbb;
+    }
+
+    .date, .header p, footer {
+        color: #999;
+    }
+
+    .tag {
+        background: #333;
+        color: #ddd;
+    }
+
+    footer {
+        border-color: #444;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="changelog">
+
+    <div class="header">
+        <h1>Changelog</h1>
+        <p>Updates, progress, and announcements from Maxgames.org.</p>
+    </div>
+
+    <div id="updates"></div>
+
+    <footer>
+        Maxgames.org — Comic Archive
+    </footer>
+
+</div>
+
+<script>
+const updates = [
+      {
+        date: "12/2/2026",
+        title: "Evan And Brantley Fired",
+        description: "Evan and Brantley have quit and are fired and banned from ever rejoining the team. No more Bananaman and no more Pilot Brant or Cherryman.",
+        tag: "COMICS"
+    },
+    {
+        date: "12/3/2026",
+        title: "Suped Hero Issue #2 Finished",
+        description: "Suped Hero Issue #2 is officially finished! Only 2 pages remain before Secret Stories Issue #4 is complete.",
+        tag: "COMICS"
+    }
+];
+
+// Newest updates appear first.
+const container = document.getElementById("updates");
+
+updates.forEach(update => {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+
+    const date = document.createElement("div");
+    date.className = "date";
+    date.textContent = update.date;
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = update.tag;
+
+    const title = document.createElement("h2");
+    title.textContent = update.title;
+
+    const description = document.createElement("p");
+    description.textContent = update.description;
+
+    entry.append(date, tag, title, description);
+    container.appendChild(entry);
+});
+</script>
+
+</body>
+</html>
