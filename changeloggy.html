@@ -1,190 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
 <title>Changelog | Maxgames.org</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 40px 20px;
-    background: #f4f4f6;
-    color: #222;
-    font-family: Arial, sans-serif;
-}
-
-.changelog {
-    max-width: 750px;
-    margin: auto;
-}
-
-.header {
-    margin-bottom: 35px;
-}
-
-.header h1 {
-    font-size: 34px;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #777;
-    font-size: 15px;
-}
-
-.entry {
-    position: relative;
-    padding: 0 0 32px 28px;
-    margin-left: 8px;
-    border-left: 2px solid #ddd;
-}
-
-.entry::before {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 3px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #222;
-}
-
-.date {
-    color: #888;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.entry h2 {
-    font-size: 19px;
-    margin: 0 0 8px;
-}
-
-.entry p {
-    color: #555;
-    line-height: 1.6;
-    margin: 0;
-}
-
-.tag {
-    display: inline-block;
-    background: #e8e8ed;
-    color: #444;
-    padding: 4px 9px;
-    border-radius: 5px;
-    font-size: 11px;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-footer {
-    color: #999;
-    font-size: 12px;
-    margin-top: 15px;
-    border-top: 1px solid #ddd;
-    padding-top: 20px;
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #171717;
-        color: #f4f4f4;
-    }
-
-    .entry {
-        border-color: #444;
-    }
-
-    .entry::before {
-        background: #fff;
-    }
-
-    .entry p {
-        color: #bbb;
-    }
-
-    .date, .header p, footer {
-        color: #999;
-    }
-
-    .tag {
-        background: #333;
-        color: #ddd;
-    }
-
-    footer {
-        border-color: #444;
-    }
-}
+:root{color-scheme:light dark;--bg:#f3f5fa;--surface:rgba(255,255,255,.9);--text:#172033;--muted:#758096;--line:#e2e7f0;--accent:#5578e8;--accent-soft:#eaf0ff;--shadow:0 18px 55px rgba(28,42,75,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d111b;--surface:rgba(24,31,46,.9);--text:#f2f5fc;--muted:#9aa6bc;--line:#30394b;--accent:#91aaff;--accent-soft:#252f4b;--shadow:0 18px 55px rgba(0,0,0,.24)}}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;padding:0 20px 48px;color:var(--text);background:radial-gradient(ellipse at 12% 0%,rgba(85,120,232,.13),transparent 34rem),radial-gradient(ellipse at 100% 18%,rgba(128,104,220,.10),transparent 30rem),var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{max-width:920px;margin:auto;padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:850;letter-spacing:.16em}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:white;background:linear-gradient(135deg,#6488f4,#8067d9);box-shadow:0 7px 18px rgba(85,120,232,.3);font-size:14px;letter-spacing:0}
+.back-link{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--surface);text-decoration:none;font-size:13px;font-weight:750;transition:.2s}.back-link:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--accent-soft)}.back-link span{font-size:17px;line-height:1}
+main{max-width:820px;margin:45px auto 0}.hero{margin-bottom:34px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+h1{margin:13px 0 10px;font-size:clamp(42px,8vw,66px);line-height:.98;letter-spacing:-.065em}.hero p{max-width:540px;margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.feed-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}.feed-heading h2{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase}.count{color:var(--muted);font-size:12px;font-weight:700}
+#updates{display:grid;gap:15px}.entry{position:relative;overflow:hidden;padding:23px 25px 24px 27px;border:1px solid var(--line);border-radius:19px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s}.entry:hover{transform:translateY(-3px);border-color:var(--accent)}.entry:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--accent),#9a83ed)}
+.entry-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.date{color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.035em}.tag{display:inline-flex;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--accent-soft);font-size:10px;font-weight:850;letter-spacing:.1em}.entry h3{margin:0 0 9px;font-size:clamp(18px,3vw,21px);letter-spacing:-.025em}.entry p{max-width:680px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:560px){body{padding-inline:15px}.topbar{padding:18px 0}main{margin-top:35px}.entry{padding:20px 18px 21px 21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<div class="changelog">
-
-    <div class="header">
-        <h1>Changelog</h1>
-        <p>Updates, progress, and announcements from Maxgames.org.</p>
-    </div>
-
-    <div id="updates"></div>
-
-    <footer>
-        Maxgames.org — Comic Archive
-    </footer>
-
-</div>
-
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">M</div><span>MAXGAMES.ORG</span></div>
+  <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to Home</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">The latest from Maxgames</div>
+    <h1>Changelog<span style="color:var(--accent)">.</span></h1>
+    <p>Updates, progress, and announcements from the comic archive. Here's what's new.</p>
+  </section>
+  <div class="feed-heading"><h2>Recent updates</h2><span class="count" id="update-count"></span></div>
+  <section id="updates" aria-label="Website updates"></section>
+  <footer><span>Maxgames.org — Comic Archive</span><span>Thanks for following along.</span></footer>
+</main>
 <script>
 const updates = [
-      {
-        date: "12/2/2026",
-        title: "Evan And Brantley Fired",
-        description: "Evan and Brantley have quit and are fired and banned from ever rejoining the team. No more Bananaman and no more Pilot Brant or Cherryman.",
-        tag: "COMICS"
-    },
-    {
-        date: "12/3/2026",
-        title: "Suped Hero Issue #2 Finished",
-        description: "Suped Hero Issue #2 is officially finished! Only 2 pages remain before Secret Stories Issue #4 is complete.",
-        tag: "COMICS"
-    }
+  {date:"12/2/2026",title:"Evan And Brantley Fired",description:"Evan and Brantley have quit and are fired and banned from ever rejoining the team. No more Bananaman and no more Pilot Brant or Cherryman.",tag:"COMICS"},
+  {date:"12/3/2026",title:"Suped Hero Issue #2 Finished",description:"Suped Hero Issue #2 is officially finished! Only 2 pages remain before Secret Stories Issue #4 is complete.",tag:"COMICS"},
+     {date:"12/4/2026",title:"No Work",description:"Sadly, no comic work done today, but Max is having his IVIG!!! ",tag:"COMICS"}
 ];
-
-// Newest updates appear first.
-const container = document.getElementById("updates");
-
-updates.forEach(update => {
-    const entry = document.createElement("div");
-    entry.className = "entry";
-
-    const date = document.createElement("div");
-    date.className = "date";
-    date.textContent = update.date;
-
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = update.tag;
-
-    const title = document.createElement("h2");
-    title.textContent = update.title;
-
-    const description = document.createElement("p");
-    description.textContent = update.description;
-
-    entry.append(date, tag, title, description);
-    container.appendChild(entry);
+// Newest updates appear first, regardless of the order they are added.
+updates.sort((a,b)=>{const [am,ad,ay]=a.date.split("/").map(Number);const [bm,bd,by]=b.date.split("/").map(Number);return new Date(by,bm-1,bd)-new Date(ay,am-1,ad)});
+const container=document.getElementById("updates");
+document.getElementById("update-count").textContent=`${updates.length} ${updates.length===1?"update":"updates"}`;
+updates.forEach(update=>{
+  const entry=document.createElement("article");entry.className="entry";
+  const top=document.createElement("div");top.className="entry-top";
+  const date=document.createElement("div");date.className="date";date.textContent=update.date;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=update.tag;
+  const title=document.createElement("h3");title.textContent=update.title;
+  const description=document.createElement("p");description.textContent=update.description;
+  top.append(date,tag);entry.append(top,title,description);container.appendChild(entry);
 });
 </script>
-
 </body>
 </html>
