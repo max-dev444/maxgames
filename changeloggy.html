@@ -41,8 +41,12 @@ const updates = [
   {date:"12/2/2026",title:"Evan And Brantley Fired",description:"Evan and Brantley have quit and are fired and banned from ever rejoining the team. No more Bananaman and no more Pilot Brant or Cherryman.",tag:"COMICS"},
   {date:"12/3/2026",title:"Suped Hero Issue #2 Finished",description:"Suped Hero Issue #2 is officially finished! Only 2 pages remain before Secret Stories Issue #4 is complete.",tag:"COMICS"},
      {date:"12/4/2026",title:"No Work",description:"Sadly, no comic work done today, but Max is having his IVIG!!! ",tag:"COMICS"},
+      {date:"12/5/2026",title:"No Work",description:"Sadly, no comic work done today, but Max is having his IVIG!!! ",tag:"COMICS"},
    {date:"12/6/2026",title:"Scan",description:"Secret Stories #4 scanned and in publishing! Also scanned - Funnies #1, Funnies #2, and Funnies #3!",tag:"COMICS"}
-];
+       {date:"12/7/2026",title:"YAY!",description:"FREE DAY!!!",tag:"COMICS"},
+      {date:"12/8/2026",title:"Good News!",description:"Secret Stories 5 Published and Secret Comics 6 Manuscript DONE! ",tag:"COMICS"},
+      {date:"12/9/2026",title:"More Good News!",description:"Secret Comics 7 Manuscript Half-Way Done! ",tag:"COMICS"},
+      {date:"12/10/2026",title:"Even MORE Good News!",description:"Secret Comics 7 Manuscript FULLY DONE!!! ",tag:"COMICS"},
 // Newest updates appear first, regardless of the order they are added.
 updates.sort((a,b)=>{const [am,ad,ay]=a.date.split("/").map(Number);const [bm,bd,by]=b.date.split("/").map(Number);return new Date(by,bm-1,bd)-new Date(ay,am-1,ad)});
 const container=document.getElementById("updates");
