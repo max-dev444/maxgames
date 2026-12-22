@@ -2,102 +2,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MaxFilms</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxFilms</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #101020, #24244a);
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px 20px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101020, #24244a);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 25px 18px;
+}
 
-        h1 {
-            font-size: clamp(65px, 12vw, 120px);
-            font-weight: 900;
-            margin: 30px 0 10px;
-            letter-spacing: -5px;
-            background: linear-gradient(90deg, #ffcc33, #ff5599, #9b75ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
+h1 {
+    font-size: clamp(55px, 9vw, 95px);
+    font-weight: 900;
+    margin: 15px 0 5px;
+    letter-spacing: -4px;
+    background: linear-gradient(90deg, #ffcc33, #ff5599, #9b75ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
 
-        .subtitle {
-            color: #bdbddd;
-            font-size: 20px;
-            margin-bottom: 55px;
-        }
+.subtitle {
+    color: #bdbddd;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
 
-        .movies {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
-            max-width: 850px;
-            margin: auto;
-        }
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: auto;
+    align-items: start;
+}
 
-        .movie-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 150px;
-            padding: 25px;
-            border-radius: 20px;
-            background: #383866;
-            border: 2px solid #55558a;
-            color: white;
-            font-size: 27px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+.category {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid #454568;
+    border-radius: 16px;
+    padding: 15px 12px;
+    min-width: 0;
+}
 
-        .movie-button:hover {
-            transform: scale(1.05);
-            background: #55558a;
-            border-color: #ffcc33;
-        }
+.category h2 {
+    font-size: 19px;
+    margin: 5px 0 15px;
+}
 
-        footer {
-            margin-top: 70px;
-            color: #8888aa;
-        }
+.lyric h2 {
+    color: #ffcc33;
+}
 
-        @media (max-width: 550px) {
-            .movies {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.short h2 {
+    color: #ff5599;
+}
+
+.slideshow h2 {
+    color: #aa91ff;
+}
+
+.movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.movie-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 7px;
+    border-radius: 10px;
+    background: #383866;
+    border: 2px solid #55558a;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.movie-button:hover {
+    transform: translateY(-2px);
+    background: #55558a;
+    border-color: #ffcc33;
+}
+
+.short .movie-button {
+    border-color: #87476e;
+}
+
+.short .movie-button:hover {
+    border-color: #ff5599;
+}
+
+.slideshow .movie-button {
+    border-color: #66558e;
+}
+
+.slideshow .movie-button:hover {
+    border-color: #aa91ff;
+}
+
+footer {
+    margin-top: 45px;
+    color: #8888aa;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .categories {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>MaxFilms</h1>
-    <p class="subtitle">Your home for movies and music videos.</p>
+<h1>MaxFilms</h1>
+<p class="subtitle">Your home for movies and music videos.</p>
 
-    <div class="movies">
-        <a class="movie-button" href="A.B. In The House.mp4">A.B. In The House - Music Video</a>
-        <a class="movie-button" href="Easy Peezy.mp4">Easy Peezy - Music Video</a>
-        <a class="movie-button" href="Stuck In My Head.mp4">Stuck In My Head - Music Video</a>
-        <a class="movie-button" href="Digital Breakfast Sensation.mp4">Digital Breakfast Sensation - Music Video</a>
-              <a class="movie-button" href="Ruby and Gracie's STANDOFF.mp4">Ruby and Gracie's STANDOFF - Music Video</a>
-        <a class="movie-button" href="Rap Battle Extravaganza!.mp4">Rap Battle Extravaganza! - Music Video</a>
-        <a class="movie-button" href="Giant Yellow Mellow Ball.mp4">Giant Yellow Mellow Ball - Music Video</a>
-        <a class="movie-button" href="Formosa.mp4">FORMOSA - Music Video</a>
-    </div>
+<main class="categories">
 
-    <footer>© 2026 MaxFilms</footer>
+    <!-- LYRIC VIDEOS -->
+    <section class="category lyric">
+        <h2>🎵 Lyric Videos</h2>
+
+        <div class="movie-list">
+            <a class="movie-button" href="A.B. In The House.mp4">A.B. In The House</a>
+            <a class="movie-button" href="Easy Peezy.mp4">Easy Peezy</a>
+            <a class="movie-button" href="Stuck In My Head.mp4">Stuck In My Head</a>
+            <a class="movie-button" href="Digital Breakfast Sensation.mp4">Digital Breakfast Sensation</a>
+            <a class="movie-button" href="Ruby and Gracie's STANDOFF.mp4">Ruby and Gracie's STANDOFF</a>
+            <a class="movie-button" href="Rap Battle Extravaganza!.mp4">Rap Battle Extravaganza!</a>
+            <a class="movie-button" href="Giant Yellow Mellow Ball.mp4">Giant Yellow Mellow Ball</a>
+            <a class="movie-button" href="Formosa.mp4">FORMOSA</a>
+        </div>
+    </section>
+
+    <!-- SHORT FILMS -->
+    <section class="category short">
+        <h2>🎬 Short Films</h2>
+
+        <div class="movie-list">
+            <a class="movie-button" href="Short Film 1.mp4">Short Film 1</a>
+            <a class="movie-button" href="Short Film 2.mp4">Short Film 2</a>
+            <a class="movie-button" href="Short Film 3.mp4">Short Film 3</a>
+            <a class="movie-button" href="Short Film 4.mp4">Short Film 4</a>
+            <a class="movie-button" href="Short Film 5.mp4">Short Film 5</a>
+            <a class="movie-button" href="Short Film 6.mp4">Short Film 6</a>
+            <a class="movie-button" href="Short Film 7.mp4">Short Film 7</a>
+            <a class="movie-button" href="Short Film 8.mp4">Short Film 8</a>
+        </div>
+    </section>
+
+    <!-- SLIDESHOW FILMS -->
+    <section class="category slideshow">
+        <h2>🖼️ Slideshow Films</h2>
+
+        <div class="movie-list">
+            <a class="movie-button" href="Slideshow Film 1.mp4">Slideshow Film 1</a>
+            <a class="movie-button" href="Slideshow Film 2.mp4">Slideshow Film 2</a>
+            <a class="movie-button" href="Slideshow Film 3.mp4">Slideshow Film 3</a>
+            <a class="movie-button" href="Slideshow Film 4.mp4">Slideshow Film 4</a>
+            <a class="movie-button" href="Slideshow Film 5.mp4">Slideshow Film 5</a>
+            <a class="movie-button" href="Slideshow Film 6.mp4">Slideshow Film 6</a>
+            <a class="movie-button" href="Slideshow Film 7.mp4">Slideshow Film 7</a>
+            <a class="movie-button" href="Slideshow Film 8.mp4">Slideshow Film 8</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>© 2026 MaxFilms</footer>
 
 </body>
 </html>
