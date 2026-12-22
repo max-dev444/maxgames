@@ -60,17 +60,9 @@ h1 {
     margin: 5px 0 15px;
 }
 
-.lyric h2 {
-    color: #ffcc33;
-}
-
-.short h2 {
-    color: #ff5599;
-}
-
-.slideshow h2 {
-    color: #aa91ff;
-}
+.lyric h2 { color: #ffcc33; }
+.short h2 { color: #ff5599; }
+.slideshow h2 { color: #aa91ff; }
 
 .movie-list {
     display: flex;
@@ -101,20 +93,63 @@ h1 {
     border-color: #ffcc33;
 }
 
-.short .movie-button {
-    border-color: #87476e;
+.short .movie-button { border-color: #87476e; }
+.short .movie-button:hover { border-color: #ff5599; }
+.slideshow .movie-button { border-color: #66558e; }
+.slideshow .movie-button:hover { border-color: #aa91ff; }
+
+/* INFORMATION SECTION */
+
+.info-section {
+    max-width: 850px;
+    margin: 35px auto 0;
 }
 
-.short .movie-button:hover {
-    border-color: #ff5599;
+.info-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.slideshow .movie-button {
-    border-color: #66558e;
+.info-card {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid #454568;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: left;
 }
 
-.slideshow .movie-button:hover {
-    border-color: #aa91ff;
+.info-card h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: #ffcc33;
+}
+
+.info-card p {
+    color: #c4c4dd;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.friends-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 15px 30px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff5599, #9b75ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.friends-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #9b75ff55;
 }
 
 footer {
@@ -124,8 +159,12 @@ footer {
 }
 
 @media (max-width: 650px) {
-    .categories {
+    .categories,
+    .info-columns {
         grid-template-columns: 1fr;
+    }
+
+    .categories {
         max-width: 450px;
     }
 }
@@ -137,12 +176,12 @@ footer {
 <h1>MaxFilms</h1>
 <p class="subtitle">Your home for movies and music videos.</p>
 
+<!-- THREE MOVIE COLUMNS -->
+
 <main class="categories">
 
-    <!-- LYRIC VIDEOS -->
     <section class="category lyric">
         <h2>🎵 Lyric Videos</h2>
-
         <div class="movie-list">
             <a class="movie-button" href="A.B. In The House.mp4">A.B. In The House</a>
             <a class="movie-button" href="Easy Peezy.mp4">Easy Peezy</a>
@@ -155,10 +194,8 @@ footer {
         </div>
     </section>
 
-    <!-- SHORT FILMS -->
     <section class="category short">
         <h2>🎬 Short Films</h2>
-
         <div class="movie-list">
             <a class="movie-button" href="Short Film 1.mp4">Short Film 1</a>
             <a class="movie-button" href="Short Film 2.mp4">Short Film 2</a>
@@ -171,10 +208,8 @@ footer {
         </div>
     </section>
 
-    <!-- SLIDESHOW FILMS -->
     <section class="category slideshow">
         <h2>🖼️ Slideshow Films</h2>
-
         <div class="movie-list">
             <a class="movie-button" href="Slideshow Film 1.mp4">Slideshow Film 1</a>
             <a class="movie-button" href="Slideshow Film 2.mp4">Slideshow Film 2</a>
@@ -189,7 +224,40 @@ footer {
 
 </main>
 
-<footer>© 2026 MaxFilms</footer>
+<!-- ABOUT SECTION -->
+
+<section class="info-section">
+
+    <div class="info-columns">
+
+        <div class="info-card">
+            <h2>About The Site</h2>
+            <p>
+MaxFilms is a fun site where you can view short films, lryic videos, and slideshow-style movies, too! Originally MaxGames, this is now a place to watch, and not to play anymore!
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2>About The Creator</h2>
+            <p>
+             I am Max, the person who creates these movies. I am the creator of Secret Stories, Secret Comics, Maxman, Lightning-Man, and more! That's all about ME!
+            </p>
+        </div>
+
+    </div>
+
+    <a class="friends-button"
+       href="https://thestar836.github.io/Thestarflims/#movies"
+       target="_blank"
+       rel="noopener noreferrer">
+       🌟 MY FRIENDS SITE - Go visit my friend's website, where she has her OWN amazing movies!
+    </a>
+
+</section>
+
+<footer>
+    © 2026 MaxFilms
+</footer>
 
 </body>
 </html>
