@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXGAMES</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #101426, #24133c, #080b16);
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 650px;
+  padding: 45px 30px;
+  text-align: center;
+  background: #171c32;
+  border: 1px solid #39405d;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+h1 {
+  font-size: clamp(45px, 10vw, 75px);
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -4px;
+  background: linear-gradient(90deg, #55e7ff, #a68bff, #ff6caa);
+  color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #aeb8d5;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.button {
+  display: block;
+  padding: 22px 15px;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.button:hover {
+  transform: scale(1.04);
+  filter: brightness(1.2);
+}
+
+.submit {
+  background: linear-gradient(100deg, #e84b82, #a33ee5);
+}
+
+.games {
+  background: linear-gradient(100deg, #087fce, #13b9c8);
+}
+
+.videos {
+  background: linear-gradient(100deg, #e47724, #e43e55);
+}
+
+footer {
+  margin-top: 35px;
+  color: #7f8aa9;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>MAXGAMES</h1>
+  <p class="subtitle">COMICS · GAMES · VIDEOS</p>
+
+  <div class="buttons">
+
+    <a class="button submit" href="sample.html">
+      SUBMIT YOUR COMIC FOR A PUBLIC ANTHOLOGY!
+    </a>
+
+    <a class="button games" href="indexA.html">
+      PLAY SOME GAMES!
+    </a>
+
+    <a class="button videos" href="indexB.html">
+      WATCH SOME FUNNY VIDEOS!
+    </a>
+
+  </div>
+
+  <footer>
+    WELCOME TO MAXGAMES.ORG
+  </footer>
+
+</div>
+
+</body>
+</html>
